@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafePulse | Smart Accident Emergency Response</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="auth-screen" id="authScreen">
+      <section class="auth-hero">
+        <div class="brand auth-brand">
+          <div class="brand-mark">SP</div>
+          <div>
+            <strong>SafePulse</strong>
+            <span>Smart accident emergency response</span>
+          </div>
+        </div>
+        <h1>Every second after a crash matters.</h1>
+        <p>
+          Detect accidents, alert emergency contacts, route to trauma care,
+          verify with nearby witnesses, and prepare insurance evidence from one app.
+        </p>
+        <div class="auth-stats">
+          <div><strong>95%+</strong><span>Target detection accuracy</span></div>
+          <div><strong>4</strong><span>Alert channels</span></div>
+          <div><strong>24/7</strong><span>Emergency monitoring</span></div>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-mode="login">Login</button>
+          <button class="auth-tab" data-auth-mode="register">Register</button>
+        </div>
+        <form class="auth-form" id="authForm">
+          <label>Name <input id="authName" placeholder="Arjun Kumar" /></label>
+          <label>Email <input id="authEmail" type="email" required placeholder="arjun@example.com" /></label>
+          <label>Password <input id="authPassword" type="password" required placeholder="password" /></label>
+          <label>Role
+            <select id="authRole">
+              <option>User</option>
+              <option>Hospital</option>
+              <option>Admin</option>
+            </select>
+          </label>
+          <button class="primary-button full-width" type="submit">Enter dashboard</button>
+        </form>
+        <button class="ghost-button full-width" id="demoLogin">Continue with demo profile</button>
+      </section>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark">SP</div>
+          <div>
+            <strong>SafePulse</strong>
+            <span>Smart emergency ops</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-button active" data-view="dashboard">Dashboard</button>
+          <button class="nav-button" data-view="drive">Live Drive</button>
+          <button class="nav-button" data-view="alert">Accident Alert</button>
+          <button class="nav-button" data-view="hospitals">Hospitals</button>
+          <button class="nav-button" data-view="witness">Witness Verify</button>
+          <button class="nav-button" data-view="insurance">Insurance</button>
+          <button class="nav-button" data-view="contacts">Contacts</button>
+          <button class="nav-button" data-view="profile">Medical Profile</button>
+          <button class="nav-button" data-view="admin">Admin</button>
+        </nav>
+
+        <div class="profile-card">
+          <span class="status-dot"></span>
+          <div>
+            <strong id="sidebarName">Arjun Kumar</strong>
+            <span id="sidebarProfile">O+ | Asthma | Hyundai i20</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI-powered smart accident emergency response</p>
+            <h1 id="viewTitle">Command Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button" id="resetDemo">Reset demo</button>
+            <button class="danger-button" id="triggerCrash">Simulate crash</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard" data-title="Command Dashboard">
+          <div class="hero-band">
+            <div class="hero-copy">
+              <div class="live-chip"><span></span> Live prototype</div>
+              <p class="eyebrow">Current mission</p>
+              <h2>Detect, verify, route, alert, and document accidents in seconds.</h2>
+              <p>
+                This prototype links mobile sensor detection, GPS, emergency messaging,
+                hospital routing, crowdsourced verification, and insurance reporting in
+                one working demo flow.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-button" data-view-link="drive">Start live monitoring</button>
+                <button class="ghost-button" data-view-link="hospitals">View routing</button>
+              </div>
+            </div>
+            <div class="road-visual" aria-label="Emergency routing visual">
+              <div class="map-grid"></div>
+              <div class="map-glow"></div>
+              <div class="route-line"></div>
+              <span class="map-pin crash-pin">Crash</span>
+              <span class="map-pin hospital-pin">Trauma center</span>
+              <span class="ambulance">+</span>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <div class="metric-icon red-icon">AI</div>
+              <span>AI confidence</span>
+              <strong id="confidenceMetric">18%</strong>
+              <small>Normal driving pattern</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon blue-icon">ETA</div>
+              <span>Response ETA</span>
+              <strong id="etaMetric">--</strong>
+              <small>Calculated after alert</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon green-icon">BED</div>
+              <span>Nearest trauma bed</span>
+              <strong id="bedMetric">Available</strong>
+              <small>CityCare Trauma Unit</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon amber-icon">OK</div>
+              <span>Witness status</span>
+              <strong id="witnessMetric">Waiting</strong>
+              <small>Nearby verified users</small>
+            </article>
+          </div>
+
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>System Architecture Flow</h3>
+                <span>Live pipeline</span>
+              </div>
+              <ol class="flow-list">
+                <li><span>1</span> Sensor data collection</li>
+                <li><span>2</span> AI crash detection</li>
+                <li><span>3</span> Accident confirmation</li>
+                <li><span>4</span> Emergency alert trigger</li>
+                <li><span>5</span> Hospital routing and witness verification</li>
+                <li><span>6</span> Insurance report generation</li>
+              </ol>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Emergency Contacts</h3>
+                <span>Auto-alert list</span>
+              </div>
+              <div class="contact-list" id="dashboardContactList"></div>
+              <button class="ghost-button full-width contact-shortcut" data-view-link="contacts">Manage contacts</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="drive" data-title="Live Driving Monitor">
+          <div class="monitor-layout">
+            <section class="panel sensor-panel">
+              <div class="panel-heading">
+                <h3>Phone Sensor Stream</h3>
+                <span id="driveMode">Normal mode</span>
+              </div>
+              <div class="phone-frame">
+                <div class="phone-speaker"></div>
+                <div class="phone-map">
+                  <div class="map-grid"></div>
+                  <span class="pulse-point"></span>
+                  <span class="mini-road"></span>
+                </div>
+              </div>
+              <div class="gauge">
+                <div class="gauge-ring"><span id="riskScore">18</span></div>
+                <p>AI crash risk score</p>
+              </div>
+              <div class="sensor-grid">
+                <label>Acceleration <output id="accelValue">1.2g</output></label>
+                <progress id="accelBar" max="10" value="1.2"></progress>
+                <label>Gyroscope tilt <output id="gyroValue">7 deg</output></label>
+                <progress id="gyroBar" max="90" value="7"></progress>
+                <label>Speed change <output id="speedValue">-4 km/h</output></label>
+                <progress id="speedBar" max="120" value="4"></progress>
+                <label>GPS lock <output id="gpsOutput">13.0843, 80.2107</output></label>
+                <progress max="100" value="98"></progress>
+              </div>
+              <button class="ghost-button full-width" id="useGps">Use my current location</button>
+              <div class="scenario-grid" aria-label="Driving scenario simulator">
+                <button class="scenario-button active" data-scenario="normal">Normal</button>
+                <button class="scenario-button" data-scenario="breaker">Speed breaker</button>
+                <button class="scenario-button" data-scenario="drop">Phone drop</button>
+                <button class="scenario-button" data-scenario="minor">Minor crash</button>
+                <button class="scenario-button" data-scenario="severe">Severe crash</button>
+              </div>
+              <button class="danger-button full-width" id="runAiCheck">Run AI crash check</button>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Detection Logic</h3>
+                <span>Random Forest + LSTM ready</span>
+              </div>
+              <div class="logic-list">
+                <div><b>Sudden deceleration</b><span id="decelStatus">Below threshold</span></div>
+                <div><b>Impact force</b><span id="impactStatus">No impact</span></div>
+                <div><b>Vehicle tilt</b><span id="tiltStatus">Stable</span></div>
+                <div><b>Abnormal motion</b><span id="motionStatus">Normal</span></div>
+              </div>
+              <div class="note-box">
+                False positives such as phone drops and speed breakers are filtered by
+                comparing acceleration, rotation, and sustained stop patterns.
+              </div>
+              <div class="ai-verdict" id="aiVerdict">
+                <strong>AI decision</strong>
+                <span>Monitoring normal motion. No emergency action needed.</span>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="alert" data-title="Emergency Alert Center">
+          <div class="alert-layout">
+            <section class="panel emergency-panel">
+              <div class="panel-heading">
+                <h3>Accident Alert</h3>
+                <span id="alertState">Standby</span>
+              </div>
+              <div class="countdown" id="countdown">--</div>
+              <p id="alertCopy">No accident detected. Emergency automation is armed.</p>
+              <div class="alert-actions">
+                <button class="primary-button" id="sendAlerts">Send emergency alerts</button>
+                <button class="ghost-button" id="cancelAlert">Cancel false alert</button>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Outgoing Message</h3>
+                <span>SMS, WhatsApp, FCM</span>
+              </div>
+              <textarea id="alertMessage" readonly>Emergency Alert! Possible accident detected at Anna Nagar, Chennai. Live Location: https://maps.google.com/?q=13.0843,80.2107</textarea>
+              <div class="gps-card">
+                <strong>Live GPS</strong>
+                <span id="gpsSummary">Anna Nagar, Chennai | 13.0843, 80.2107</span>
+                <a id="mapsLink" href="https://maps.google.com/?q=13.0843,80.2107" target="_blank" rel="noreferrer">Open route in Google Maps</a>
+              </div>
+              <div class="channel-grid">
+                <span>SMS ready</span>
+                <span>WhatsApp ready</span>
+                <span>Auto-call queued</span>
+                <span>Hospital alert queued</span>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="hospitals" data-title="Smart Hospital Routing">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Best Hospital Match</h3>
+                <span id="routeStatus">Traffic aware</span>
+              </div>
+              <div class="hospital-list" id="hospitalList"></div>
+            </section>
+            <section class="panel map-panel">
+              <div class="panel-heading">
+                <h3>Ambulance Route</h3>
+                <span>Google Maps API mock</span>
+              </div>
+              <div class="route-map">
+                <div class="map-grid"></div>
+                <div class="route-line"></div>
+                <span class="map-pin crash-pin">Victim</span>
+                <span class="map-pin hospital-pin">Hospital</span>
+                <span class="traffic-tag">Heavy traffic avoided</span>
+              </div>
+              <button class="primary-button full-width" id="notifyHospital">Notify selected hospital</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="witness" data-title="Crowdsourced Verification">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Nearby Verified Users</h3>
+                <span>Within 500m</span>
+              </div>
+              <div class="witness-list" id="witnessList"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Evidence Upload</h3>
+                <span>Prototype input</span>
+              </div>
+              <label class="input-label">Witness statement</label>
+              <textarea id="witnessStatement">Two vehicles collided near the signal. Victim needs ambulance support.</textarea>
+              <label class="upload-box">
+                <span>Upload photos or videos</span>
+                <input id="evidenceUpload" type="file" multiple accept="image/*,video/*" />
+              </label>
+              <div class="evidence-list" id="evidenceList"></div>
+              <button class="primary-button full-width" id="confirmWitness">Confirm accident</button>
+              <button class="ghost-button full-width" id="markFalse">Mark as false alert</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="insurance" data-title="Insurance Report Generator">
+          <div class="two-column">
+            <section class="panel print-panel">
+              <div class="panel-heading">
+                <h3>Auto Report</h3>
+                <span>Timestamped evidence</span>
+              </div>
+              <div class="report-preview" id="reportPreview"></div>
+              <div class="split-actions">
+                <button class="primary-button" id="downloadReport">Download report</button>
+                <button class="ghost-button" id="printReport">Print / Save PDF</button>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Evidence Pack</h3>
+                <span>Claim ready</span>
+              </div>
+              <div class="evidence-grid">
+                <div><strong>GPS</strong><span id="claimGps">13.0843, 80.2107</span></div>
+                <div><strong>Sensor log</strong><span>Impact, tilt, deceleration</span></div>
+                <div><strong>Witness</strong><span id="claimWitness">Pending</span></div>
+                <div><strong>Evidence files</strong><span id="claimEvidence">No uploads yet</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="contacts" data-title="Emergency Contact Setup">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Saved Contacts</h3>
+                <span>Stored in this browser</span>
+              </div>
+              <div class="contact-list editable-contact-list" id="contactManager"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Add Emergency Contact</h3>
+                <span>SMS, WhatsApp, auto-call</span>
+              </div>
+              <form class="contact-form" id="contactForm">
+                <label>Name <input id="contactName" required placeholder="Priya Kumar" /></label>
+                <label>Role <input id="contactRole" required placeholder="Family / Hospital / Police" /></label>
+                <label>Phone <input id="contactPhone" required placeholder="+91 98765 43210" /></label>
+                <label>Alert channel
+                  <select id="contactChannel">
+                    <option>SMS + WhatsApp</option>
+                    <option>Auto-call</option>
+                    <option>Hospital API</option>
+                    <option>Police dispatch</option>
+                  </select>
+                </label>
+                <button class="primary-button full-width" type="submit">Add contact</button>
+              </form>
+              <div class="note-box">
+                In a production app, this module would connect to Twilio, WhatsApp Business API,
+                Firebase Cloud Messaging, and verified emergency service directories.
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="admin" data-title="Admin & Hospital Dashboard">
+          <div class="admin-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Emergency Status</h3>
+                <span id="adminStatus">Monitoring</span>
+              </div>
+              <div class="timeline" id="timeline"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Analytics</h3>
+                <span>Today</span>
+              </div>
+              <div class="bar-chart">
+                <div style="--h: 72%"><span></span><b>Detected</b></div>
+                <div style="--h: 58%"><span></span><b>Verified</b></div>
+                <div style="--h: 46%"><span></span><b>Routed</b></div>
+                <div style="--h: 34%"><span></span><b>Reports</b></div>
+              </div>
+            </section>
+            <section class="panel wide-panel">
+              <div class="panel-heading">
+                <h3>Hospital Coordination</h3>
+                <span>Incoming patient alert</span>
+              </div>
+              <div class="coordination-row">
+                <div><strong>Patient</strong><span id="coordPatient">Arjun Kumar, 28, O+</span></div>
+                <div><strong>Severity</strong><span id="coordSeverity">Not classified</span></div>
+                <div><strong>ETA</strong><span id="coordEta">--</span></div>
+                <div><strong>Preparation</strong><span id="coordPrep">Standby</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="profile" data-title="Medical Profile">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Victim Medical Profile</h3>
+                <span>Shared during emergency</span>
+              </div>
+              <form class="contact-form" id="profileForm">
+                <label>Full name <input id="profileName" required /></label>
+                <label>Age <input id="profileAge" type="number" min="1" max="120" required /></label>
+                <label>Blood group <input id="profileBlood" required /></label>
+                <label>Allergies <input id="profileAllergies" /></label>
+                <label>Medical conditions <input id="profileConditions" /></label>
+                <label>Vehicle model <input id="profileVehicle" required /></label>
+                <label>Vehicle number <input id="profileVehicleNumber" required /></label>
+                <label>Emergency notes <textarea id="profileNotes"></textarea></label>
+                <button class="primary-button full-width" type="submit">Save profile</button>
+              </form>
+            </section>
+            <section class="panel medical-summary-panel">
+              <div class="panel-heading">
+                <h3>Responder Summary</h3>
+                <span>Hospital-ready packet</span>
+              </div>
+              <div class="medical-card" id="medicalSummary"></div>
+              <div class="note-box">
+                This is the data package sent with accident severity, GPS location,
+                selected hospital, ETA, and witness verification.
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
